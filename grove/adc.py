@@ -144,9 +144,9 @@ class ADC(object):
         try:
             self.bus.write_byte(self.address, n)
             return self.bus.read_word_data(self.address, n)
-        except IOError:
-            print("Check whether I2C enabled and   {}  or  {}  inserted".format \
-                    (RPI_HAT_NAME, RPI_ZERO_HAT_NAME))
+        except IOError as e:
+            e.add_note("Check whether I2C enabled and {} or {} inserted".format(
+                RPI_HAT_NAME, RPI_ZERO_HAT_NAME))
             raise
 
 
