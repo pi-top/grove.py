@@ -30,7 +30,6 @@ Examples:
             time.sleep(1)
 
 '''
-import sys
 import grove.i2c
 
 __all__ = [
@@ -148,8 +147,7 @@ class ADC(object):
         except IOError:
             print("Check whether I2C enabled and   {}  or  {}  inserted".format \
                     (RPI_HAT_NAME, RPI_ZERO_HAT_NAME))
-            sys.exit(2)
-            return 0
+            raise
 
 
 if __name__ == '__main__':
