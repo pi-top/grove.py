@@ -1,3 +1,12 @@
+grove.py (0.8+git20260225-2) bookworm; urgency=medium
+
+  * Raise errors instead of exiting the calling program (#10)
+  * grove.adc.ADC() now defaults to I2C address 0x04 (0.6.0 used 0x08), as
+    upstream and the pi-top [4] plate MCU; a Grove Base Hat at 0x08 needs
+    ADC(0x08)
+
+ -- pi-top <deb-maintainers@pi-top.com>  Mon, 14 Dec 2026 16:52:00 +0000
+
 grove.py (0.8+git20260225-1) bookworm; urgency=medium
 
   * Update to upstream master as of 2026-02-25 (15505cb; latest release is
