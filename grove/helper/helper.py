@@ -45,7 +45,11 @@ class SlotHelper(object):
 
     def __init__(self, slot = GPIO):
         adc = ADC()
-        self.name = adc.name
+        try:
+            self.name = adc.name
+        except OSError as e:
+            print("\n".join(getattr(e, "__notes__", [str(e)])))
+            sys.exit(2)
         print("Hat Name = '{}'".format(self.name))
 
         self.plat = self.get_platform()

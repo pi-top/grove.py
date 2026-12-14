@@ -1,9 +1,8 @@
 
 try:
     from grove.gpio.gpio_rpi import GPIO
-except ImportError:
-    print('RPi.GPIO is not available.Exit.')
-    exit(1)
+except ImportError as e:
+    raise ImportError('RPi.GPIO is not available.') from e
 
 from grove.gpio.wrapper import GPIOWrapper
 
